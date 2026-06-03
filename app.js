@@ -6,10 +6,10 @@ const PORT = process.env.PORT || 3000;
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 
-// “Base de datos” en memoria
+// "Base de datos"
 let libros = [
   { id: 1, titulo: "El Quijote", autor: "Cervantes" },
-  { id: 2, titulo: "1984", autor: "George Orwell" }
+  { id: 2, titulo: "1984", autor: "Orwell" }
 ];
 
 // HOME
@@ -17,21 +17,18 @@ app.get("/", (req, res) => {
   res.render("index", { libros });
 });
 
-// FORM NUEVO
+// NUEVO
 app.get("/nuevo", (req, res) => {
   res.render("nuevo");
 });
 
 // CREAR
 app.post("/libros", (req, res) => {
-  const { titulo, autor } = req.body;
-
   libros.push({
     id: Date.now(),
-    titulo,
-    autor
+    titulo: req.body.titulo,
+    autor: req.body.autor
   });
-
   res.redirect("/");
 });
 
@@ -41,7 +38,7 @@ app.get("/libros/:id", (req, res) => {
   res.render("detalle", { libro });
 });
 
-// FORM EDITAR
+// EDITAR FORM
 app.get("/editar/:id", (req, res) => {
   const libro = libros.find(l => l.id == req.params.id);
   res.render("editar", { libro });
@@ -49,15 +46,11 @@ app.get("/editar/:id", (req, res) => {
 
 // ACTUALIZAR
 app.post("/actualizar/:id", (req, res) => {
-  const { titulo, autor } = req.body;
-
-  libros = libros.map(l => {
-    if (l.id == req.params.id) {
-      return { id: l.id, titulo, autor };
-    }
-    return l;
-  });
-
+  libros = libros.map(l =>
+    l.id == req.params.id
+      ? { id: l.id, titulo: req.body.titulo, autor: req.body.autor }
+      : l
+  );
   res.redirect("/");
 });
 
@@ -67,7 +60,7 @@ app.get("/eliminar/:id", (req, res) => {
   res.redirect("/");
 });
 
-// START
+// SERVER
 app.listen(PORT, "0.0.0.0", () => {
   console.log("Servidor en puerto " + PORT);
 });
