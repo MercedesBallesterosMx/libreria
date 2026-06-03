@@ -1,0 +1,7 @@
+<h1>Editar libro</h1>
+
+<form method="POST" action="/actualizar/<%= libro.id %>">
+  <input name="titulo" value="<%= libro.titulo %>">
+  <input name="autor" value="<%= libro.autor %>">
+  <button>Actualizar</button>
+</form>

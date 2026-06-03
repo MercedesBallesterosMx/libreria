@@ -1,0 +1,15 @@
+<h1>Librería</h1>
+
+<a href="/nuevo">Agregar libro</a>
+
+<ul>
+<% libros.forEach(l => { %>
+  <li>
+    <%= l.titulo %> - <%= l.autor %>
+
+    <a href="/libros/<%= l.id %>">Ver</a>
+    <a href="/editar/<%= l.id %>">Editar</a>
+    <a href="/eliminar/<%= l.id %>">Eliminar</a>
+  </li>
+<% }) %>
+</ul>
